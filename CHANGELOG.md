@@ -1,3 +1,13 @@
+# [3.0.0](https://github.com/ionic-team/capacitor-privacy-screen/compare/v2.0.1...v3.0.0) (2026-11-30)
+
+
+* feat!: add Capacitor 9 support ([16154bb](https://github.com/ionic-team/capacitor-privacy-screen/commit/16154bbb15b1eec927d8f00d5b55b1be4468b977))
+
+
+### BREAKING CHANGES
+
+* requires Capacitor 9
+
 ## [2.0.2-next.1](https://github.com/ionic-team/capacitor-privacy-screen/compare/v2.0.1...v2.0.2-next.1) (2026-11-20)
 
 
