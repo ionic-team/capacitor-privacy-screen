@@ -5,17 +5,13 @@ runs:
   using: 'composite'
   steps:
     - name: Install Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
-        node-version: 24 # semantic-release requires at least this version, or 22 LTS
-    # Ensure npm 11.5.1 or later is installed for Trusted publishing
-    - name: Update npm
-      shell: bash
-      run: npm install -g npm@~11.10.0
+        node-version: 24
     - name: Install dependencies
       shell: bash
       run: npm i
-    - name: Set Xcode 26.0  # minimum support Xcode version by Capacitor 8
+    - name: Set Xcode 27.0  # minimum support Xcode version by Capacitor 9
       if: runner.os == 'macOS'
       shell: bash
-      run: sudo xcode-select --switch /Applications/Xcode_26.0.app
+      run: sudo xcode-select --switch /Applications/Xcode_27.0.app
