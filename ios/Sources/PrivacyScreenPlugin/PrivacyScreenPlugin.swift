@@ -33,30 +33,42 @@ public class PrivacyScreenPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func enable(_ call: CAPPluginCall) {
+        var newBlurEffect: UIBlurEffect.Style??
         if let config = call.getObject("ios"),
            let blurEffectString = config["blurEffect"] as? String {
             switch blurEffectString {
             case "light":
-                blurEffect = .light
+                newBlurEffect = .some(.light)
             case "dark":
-                blurEffect = .dark
+                newBlurEffect = .some(.dark)
             default:
-                blurEffect = nil
+                newBlurEffect = .some(nil)
             }
         }
 
-        isEnabled = true
-        call.resolve(["success": true])
+        // State is shared with the willResignActive/didBecomeActive observers, which run on the main thread.
+        DispatchQueue.main.async {
+            if let newBlurEffect = newBlurEffect {
+                self.blurEffect = newBlurEffect
+            }
+            self.isEnabled = true
+            call.resolve(["success": true])
+        }
     }
 
     @objc func disable(_ call: CAPPluginCall) {
-        isEnabled = false
-        unobscureScreen()
-        call.resolve(["success": true])
+        // Dismissing a view controller off the main thread crashes UIKit.
+        DispatchQueue.main.async {
+            self.isEnabled = false
+            self.unobscureScreen()
+            call.resolve(["success": true])
+        }
     }
 
     @objc func isEnabled(_ call: CAPPluginCall) {
-        call.resolve(["enabled": isEnabled])
+        DispatchQueue.main.async {
+            call.resolve(["enabled": self.isEnabled])
+        }
     }
 
     private func obscureScreen() {
