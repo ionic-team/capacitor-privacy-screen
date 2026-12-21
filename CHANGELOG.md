@@ -1,3 +1,10 @@
+## [2.0.2](https://github.com/ionic-team/capacitor-privacy-screen/compare/v2.0.1...v2.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* blank 2.x release ([6a97984](https://github.com/ionic-team/capacitor-privacy-screen/commit/6a9798463cbc0b76e54120d0ffcd64d6874eff8e))
+
 ## [2.0.1](https://github.com/ionic-team/capacitor-privacy-screen/compare/v2.0.0...v2.0.1) (2026-02-11)
 
 
