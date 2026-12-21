@@ -1,3 +1,10 @@
+## [3.0.1](https://github.com/ionic-team/capacitor-privacy-screen/compare/v3.0.0...v3.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **ios:** run enable, disable and isEnabled on the main thread ([#45](https://github.com/ionic-team/capacitor-privacy-screen/issues/45)) ([d5c2419](https://github.com/ionic-team/capacitor-privacy-screen/commit/d5c24190fefa543fba2c2761a4284a57a0631fb4))
+
 # [3.0.0](https://github.com/ionic-team/capacitor-privacy-screen/compare/v2.0.1...v3.0.0) (2026-11-30)
 
 
