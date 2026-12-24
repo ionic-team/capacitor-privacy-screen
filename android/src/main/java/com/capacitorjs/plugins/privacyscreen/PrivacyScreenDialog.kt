@@ -3,10 +3,10 @@ package com.capacitorjs.plugins.privacyscreen
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Context
+import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
-import android.view.View
 import android.view.Window
 import android.view.WindowManager
 
@@ -28,7 +28,17 @@ class PrivacyScreenDialog(
                     val themeId = context.resources.getIdentifier("Splash", "style", context.packageName)
 
                     context.setTheme(themeId)
-                    decorView.findViewById<View>(android.R.id.content).setBackgroundResource(resourceId)
+                    // The whole window, also under the system bars: the
+                    // content view stops at the bars, and the window's own
+                    // black showed there in bands (edge-to-edge apps).
+                    setBackgroundDrawableResource(resourceId)
+                    // Without this flag the window paints black under the
+                    // system bars; with it, transparent bars show the image.
+                    addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+                    @Suppress("DEPRECATION")
+                    statusBarColor = Color.TRANSPARENT
+                    @Suppress("DEPRECATION")
+                    navigationBarColor = Color.TRANSPARENT
                 } catch (e: Exception) {
                     // Fallback to dim if splash screen not available
                     addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
